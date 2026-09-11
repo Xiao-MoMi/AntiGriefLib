@@ -13,25 +13,10 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
 final class WorldGuardCompatibility extends AbstractAntiGriefCompatibility {
-    private StateFlag PLACE_FLAG;
-    private StateFlag BREAK_FLAG;
-    private StateFlag INTERACT_FLAG;
     private RegionContainer container;
 
     public WorldGuardCompatibility(Plugin plugin) {
         super(plugin);
-    }
-
-    public void setPlaceFlag(StateFlag PLACE_FLAG) {
-        this.PLACE_FLAG = PLACE_FLAG;
-    }
-
-    public void setBreakFlag(StateFlag BREAK_FLAG) {
-        this.BREAK_FLAG = BREAK_FLAG;
-    }
-
-    public void setInteractFlag(StateFlag INTERACT_FLAG) {
-        this.INTERACT_FLAG = INTERACT_FLAG;
     }
 
     @SuppressWarnings("DuplicatedCode")
@@ -54,7 +39,7 @@ final class WorldGuardCompatibility extends AbstractAntiGriefCompatibility {
                 .testBuild(
                         BukkitAdapter.adapt(location),
                         WorldGuardPlugin.inst().wrapPlayer(player),
-                        PLACE_FLAG == null ? Flags.BLOCK_PLACE : PLACE_FLAG
+                        Flags.BLOCK_PLACE
                 );
     }
 
@@ -63,7 +48,7 @@ final class WorldGuardCompatibility extends AbstractAntiGriefCompatibility {
                 .testBuild(
                         BukkitAdapter.adapt(location),
                         WorldGuardPlugin.inst().wrapPlayer(player),
-                        BREAK_FLAG == null ? Flags.BLOCK_BREAK : BREAK_FLAG
+                        Flags.BLOCK_BREAK
                 );
     }
 
@@ -72,7 +57,7 @@ final class WorldGuardCompatibility extends AbstractAntiGriefCompatibility {
                 .testBuild(
                         BukkitAdapter.adapt(location),
                         WorldGuardPlugin.inst().wrapPlayer(player),
-                        INTERACT_FLAG == null ? Flags.INTERACT : INTERACT_FLAG
+                        Flags.INTERACT
                 );
     }
 
