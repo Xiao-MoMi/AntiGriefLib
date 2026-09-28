@@ -37,7 +37,7 @@ dependencies {
     compileOnly("com.github.TechFortress:GriefPrevention:16.18.2")                // GriefPrevention
     compileOnly("com.massivecraft:Factions:1.6.9.5-U0.6.40")                      // FactionsUUID
     compileOnly("biz.princeps:landlord-core:4.365")                               // Landlord
-    compileOnly("com.github.UlrichBR:UClans-API:8.14.0")                          // UltimateClans
+    compileOnly("io.github.ulrichbr:UltimateClans:9.1.3-BETA-2.0-RELEASE")         // UltimateClans
     compileOnly("cn.lunadeer:DominionAPI:4.6.0")                                  // UltimateClans
     compileOnly("com.github.Ez4p1xEL:NoBuildPlus:1.7.0")                         // NoBuildPlus
     compileOnly("com.github.Xyness:SimpleClaimSystem:1.13")                       // SimpleClaimSystemV1

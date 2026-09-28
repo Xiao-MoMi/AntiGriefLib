@@ -7,7 +7,7 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
-import java.util.Map;
+import java.util.Optional;
 
 final class UltimateClansCompatibility extends AbstractMemberAntiGriefCompatibility {
 
@@ -25,15 +25,14 @@ final class UltimateClansCompatibility extends AbstractMemberAntiGriefCompatibil
 
     @Override
     public boolean isMemberOrWild(Player player, Location location) {
-        for (Map.Entry<String, ClaimImplement> entry : this.clans.getClaimAPI().findClaimedLocationImplement(location)) {
-            ClaimImplement implement = entry.getValue();
-            if (implement.canDestroyClaimLocation(player, location)) {
-                continue;
-            }
-            if (!implement.isOwnerClaimLocation(player, location) && !implement.isMemberClaimLocation(player, location)) {
-                return false;
-            }
+        Optional<ClaimImplement> claim = this.clans.getIntegrationAPI().getClaimAPI();
+        if (claim.isEmpty()) {
+            return true;
         }
-        return true;
+        ClaimImplement implement = claim.get();
+        return !implement.hasClaimLocation(location)
+                || implement.canDestroyClaimLocation(player, location)
+                || implement.isOwnerClaimLocation(player, location)
+                || implement.isMemberClaimLocation(player, location);
     }
 }
