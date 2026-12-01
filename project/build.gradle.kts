@@ -4,7 +4,7 @@ repositories {
     maven("https://maven.enginehub.org/repo/")                                // WorldGuard
     maven("https://jitpack.io/")                                              // Lands, GriefPrevention, NoBuildPlus
     maven("https://nexus.iridiumdevelopment.net/repository/maven-releases/")  // IridiumSkyBlock
-    maven("https://repo.codemc.org/repository/maven-public/")                 // BentoBox
+    maven("https://repo.codemc.org/repository/maven-public/")                 // BentoBox, LWCX
     maven("https://repo.glaremasters.me/repository/bloodshot/")               // GriefDefender
     maven("https://repo.william278.net/releases/")                            // HuskTowns, HuskClaims
     maven("https://repo.bg-software.com/repository/api/")                     // SuperiorSkyBlock
@@ -41,6 +41,7 @@ dependencies {
     compileOnly("cn.lunadeer:DominionAPI:4.6.0")                                  // UltimateClans
     compileOnly("com.github.Ez4p1xEL:NoBuildPlus:1.7.0")                         // NoBuildPlus
     compileOnly("com.github.Xyness:SimpleClaimSystem:1.13")                       // SimpleClaimSystemV1
+    compileOnly("com.griefcraft:lwc:2.4.2") { isTransitive = false }             // LWCX
 
     compileOnly(files("libs/Residence-pruned.jar"))                        // Residence
     compileOnly(files("libs/KingdomsX-pruned.jar"))                        // KingdomsX
