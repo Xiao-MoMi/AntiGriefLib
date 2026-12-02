@@ -262,11 +262,13 @@ public final class AntiGriefLib {
                     consumer.accept(() -> new TownyCompatibility(plugin));
                 }
             });
+            /* FabledSkyBlock API currently unavailable.
             getOptionalPlugin("FabledSkyBlock").ifPresent(plugin -> {
                 if (classExists("com{}craftaro{}skyblock{}api{}SkyBlockAPI")) {
                     consumer.accept(() -> new FabledSkyBlockCompatibility(plugin));
                 }
             });
+            */
             getOptionalPlugin("GriefPrevention").ifPresent(plugin -> {
                 if (classExists("me{}ryanhamshire{}GriefPrevention{}Claim")) {
                     consumer.accept(() -> new GriefPreventionCompatibility(plugin));
@@ -298,7 +300,7 @@ public final class AntiGriefLib {
                 }
             });
             getOptionalPlugin("UltimateClaims").ifPresent(plugin -> {
-                if (classExists("com{}craftaro{}ultimateclaims{}UltimateClaims")) {
+                if (classExists("com{}songoda{}ultimateclaims{}member{}ClaimPerm")) {
                     consumer.accept(() -> new UltimateClaimsCompatibility(plugin));
                 }
             });

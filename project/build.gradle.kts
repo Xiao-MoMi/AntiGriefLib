@@ -9,7 +9,6 @@ repositories {
     maven("https://repo.william278.net/releases/")                            // HuskTowns, HuskClaims
     maven("https://repo.bg-software.com/repository/api/")                     // SuperiorSkyBlock
     maven("https://repo.glaremasters.me/repository/towny/")                   // Towny
-    maven("https://repo.songoda.com/repository/minecraft-plugins/")           // FabledSkyBlock, UltimateClaims
     maven("https://ci.ender.zone/plugin/repository/everything/")              // FactionsUUID
     maven("https://s01.oss.sonatype.org/content/repositories/snapshots/")     // RedProtect
     maven("https://eldonexus.de/repository/maven-releases/")                  // Landlord
@@ -32,8 +31,6 @@ dependencies {
     compileOnly("com.intellectualsites.plotsquared:plotsquared-bukkit:7.3.5")     // PlotSquared
     compileOnly("com.bgsoftware:SuperiorSkyblockAPI:2026.1")                      // SuperiorSkyBlock2 - API
     compileOnly("com.palmergames.bukkit.towny:towny:0.101.2.5")                   // Towny
-    compileOnly("com.craftaro:FabledSkyBlock:3.0.4")                              // FabledSkyBlock
-    compileOnly("com.craftaro:UltimateClaims:2.2.1")                              // UltimateClaims
     compileOnly("com.github.TechFortress:GriefPrevention:16.18.2")                // GriefPrevention
     compileOnly("com.massivecraft:Factions:1.6.9.5-U0.6.40")                      // FactionsUUID
     compileOnly("biz.princeps:landlord-core:4.365")                               // Landlord
@@ -44,6 +41,8 @@ dependencies {
     compileOnly("com.griefcraft:lwc:2.4.2") { isTransitive = false }             // LWCX
 
     compileOnly(files("libs/Residence-pruned.jar"))                        // Residence
+    // compileOnly(files("libs/FabledSkyBlock-3.0.4.jar"))
+    compileOnly(files("libs/UltimateClaims-3.10.1.jar"))                   // UltimateClaims
     compileOnly(files("libs/KingdomsX-pruned.jar"))                        // KingdomsX
     compileOnly(files("libs/CrashClaim-pruned.jar"))                       // CrashClaim
     compileOnly(files("libs/XClaim.jar"))                                  // XClaim

@@ -1,89 +1,37 @@
 package net.momirealms.antigrieflib;
 
-import com.craftaro.ultimateclaims.UltimateClaims;
-import com.craftaro.ultimateclaims.member.ClaimPerm;
-import org.bukkit.Bukkit;
+import com.songoda.ultimateclaims.UltimateClaims;
+import com.songoda.ultimateclaims.claim.Claim;
+import com.songoda.ultimateclaims.member.ClaimPerm;
 import org.bukkit.Location;
-import org.bukkit.entity.Entity;
+import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
-import java.util.Optional;
-
 final class UltimateClaimsCompatibility extends AbstractAntiGriefCompatibility {
 
-    private UltimateClaims ultimateClaims;
+    private final UltimateClaims ultimateClaims;
 
     public UltimateClaimsCompatibility(Plugin plugin) {
         super(plugin);
+        this.ultimateClaims = (UltimateClaims) plugin;
     }
 
-    @SuppressWarnings("DuplicatedCode")
     @Override
     public void init() {
-        this.ultimateClaims = (UltimateClaims) Bukkit.getPluginManager().getPlugin("UltimateClaims");
-        registerFlagTester(Flag.PLACE, this::canPlace);
-        registerFlagTester(Flag.BREAK, this::canBreak);
-        registerFlagTester(Flag.INTERACT, this::canInteract);
-        registerFlagTester(Flag.INTERACT_ENTITY, this::canInteractEntity);
-        registerFlagTester(Flag.DAMAGE_ENTITY, this::canDamageEntity);
-        registerFlagTester(Flag.OPEN_CONTAINER, this::canOpenContainer);
-        registerFlagTester(Flag.OPEN_DOOR, this::canOpenDoor);
-        registerFlagTester(Flag.USE_BUTTON, this::canUseButton);
-        registerFlagTester(Flag.USE_PRESSURE_PLATE, this::canUsePressurePlate);
+        registerFlagTester(Flag.PLACE, (player, location) -> canUse(player, location, ClaimPerm.PLACE));
+        registerFlagTester(Flag.BREAK, (player, location) -> canUse(player, location, ClaimPerm.BREAK));
+        registerFlagTester(Flag.INTERACT, (player, location) -> canUse(player, location, ClaimPerm.INTERACT));
+        registerFlagTester(Flag.INTERACT_ENTITY, (player, entity) -> canUse(player, entity.getLocation(), entity.getType() == EntityType.VILLAGER ? ClaimPerm.TRADING : ClaimPerm.INTERACT));
+        registerFlagTester(Flag.DAMAGE_ENTITY, (player, entity) -> canUse(player, entity.getLocation(), ClaimPerm.MOB_KILLING));
+        registerFlagTester(Flag.OPEN_CONTAINER, (player, location) -> canUse(player, location, ClaimPerm.INTERACT));
+        registerFlagTester(Flag.OPEN_DOOR, (player, location) -> canUse(player, location, ClaimPerm.DOORS));
+        registerFlagTester(Flag.USE_BUTTON, (player, location) -> canUse(player, location, ClaimPerm.REDSTONE));
+        registerFlagTester(Flag.USE_PRESSURE_PLATE, (player, location) -> canUse(player, location, ClaimPerm.REDSTONE));
     }
 
-    private boolean canPlace(Player player, Location location) {
-        return Optional.ofNullable(ultimateClaims.getClaimManager().getClaim(location.getChunk()))
-                .map(claim -> claim.playerHasPerms(player, ClaimPerm.PLACE))
-                .orElse(true);
-    }
-
-    private boolean canBreak(Player player, Location location) {
-        return Optional.ofNullable(ultimateClaims.getClaimManager().getClaim(location.getChunk()))
-                .map(claim -> claim.playerHasPerms(player, ClaimPerm.BREAK))
-                .orElse(true);
-    }
-
-    private boolean canInteract(Player player, Location location) {
-        return Optional.ofNullable(ultimateClaims.getClaimManager().getClaim(location.getChunk()))
-                .map(claim -> claim.playerHasPerms(player, ClaimPerm.INTERACT))
-                .orElse(true);
-    }
-
-    private boolean canInteractEntity(Player player, Entity entity) {
-        return Optional.ofNullable(ultimateClaims.getClaimManager().getClaim(entity.getLocation().getChunk()))
-                .map(claim -> claim.playerHasPerms(player, ClaimPerm.INTERACT))
-                .orElse(true);
-    }
-
-    private boolean canDamageEntity(Player player, Entity entity) {
-        return Optional.ofNullable(ultimateClaims.getClaimManager().getClaim(entity.getLocation().getChunk()))
-                .map(claim -> claim.playerHasPerms(player, ClaimPerm.MOB_KILLING))
-                .orElse(true);
-    }
-
-    private boolean canOpenContainer(Player player, Location location) {
-        return Optional.ofNullable(ultimateClaims.getClaimManager().getClaim(location.getChunk()))
-                .map(claim -> claim.playerHasPerms(player, ClaimPerm.INTERACT))
-                .orElse(true);
-    }
-
-    private boolean canOpenDoor(Player player, Location location) {
-        return Optional.ofNullable(ultimateClaims.getClaimManager().getClaim(location.getChunk()))
-                .map(claim -> claim.playerHasPerms(player, ClaimPerm.DOORS))
-                .orElse(true);
-    }
-
-    private boolean canUseButton(Player player, Location location) {
-        return Optional.ofNullable(ultimateClaims.getClaimManager().getClaim(location.getChunk()))
-                .map(claim -> claim.playerHasPerms(player, ClaimPerm.INTERACT))
-                .orElse(true);
-    }
-
-    private boolean canUsePressurePlate(Player player, Location location) {
-        return Optional.ofNullable(ultimateClaims.getClaimManager().getClaim(location.getChunk()))
-                .map(claim -> claim.playerHasPerms(player, ClaimPerm.INTERACT))
-                .orElse(true);
+    private boolean canUse(Player player, Location location, ClaimPerm permission) {
+        Claim claim = ultimateClaims.getClaimManager().getClaim(location.getChunk());
+        return claim == null || claim.playerHasPerms(player, permission);
     }
 }

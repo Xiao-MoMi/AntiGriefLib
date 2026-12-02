@@ -1,5 +1,6 @@
 package net.momirealms.antigrieflib;
 
+/* Temporarily disabled until the FabledSkyBlock API is available again.
 import com.craftaro.skyblock.api.SkyBlockAPI;
 import com.craftaro.skyblock.api.island.IslandRole;
 import org.bukkit.Location;
@@ -32,3 +33,4 @@ final class FabledSkyBlockCompatibility extends AbstractMemberAntiGriefCompatibi
                 .orElse(true);
     }
 }
+*/

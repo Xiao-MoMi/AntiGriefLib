@@ -2,7 +2,6 @@
 BentoBox \
 CrashClaim \
 Dominion \
-FabledSkyBlock \
 FactionsUUID \
 GriefDefender \
 GriefPrevention \
