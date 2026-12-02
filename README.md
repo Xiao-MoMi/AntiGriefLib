@@ -13,6 +13,7 @@ KingdomsX \
 LandClaimPlugin \
 Landlord \
 Lands \
+LWCX \
 NoBuildPlus \
 PlotSquared \
 PreciousStones \

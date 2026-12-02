@@ -282,6 +282,11 @@ public final class AntiGriefLib {
                     consumer.accept(() -> new LandlordCompatibility(plugin));
                 }
             });
+            getOptionalPlugin("LWC").ifPresent(plugin -> {
+                if (classExists("com{}griefcraft{}lwc{}LWC")) {
+                    consumer.accept(() -> new LWCXCompatibility(plugin));
+                }
+            });
             getOptionalPlugin("uSkyBlock").ifPresent(plugin -> {
                 if (classExists("us{}talabrek{}ultimateskyblock{}api{}uSkyBlockAPI")) {
                     consumer.accept(() -> new USkyBlockCompatibility(plugin));
