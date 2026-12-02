@@ -319,6 +319,11 @@ public final class AntiGriefLib {
                     consumer.accept(() -> new DominionCompatibility(plugin));
                 }
             });
+            getOptionalPlugin("FactionsUUID").ifPresent(plugin -> {
+                if (classExists("dev{}kitteh{}factions{}protection{}Protection")) {
+                    consumer.accept(() -> new FactionsUUIDV4Compatibility(plugin));
+                }
+            });
             getOptionalPlugin("Factions").ifPresent(plugin -> {
                 if (classExists("com{}massivecraft{}factions{}zcore{}fperms{}PermissableAction")) {
                     consumer.accept(() -> new SaberFactionsCompatibility(plugin));
