@@ -35,7 +35,7 @@ dependencies {
     compileOnly("net.william278.husktowns:husktowns-bukkit:3.1.4")                // HuskTowns
     compileOnly("net.william278.huskclaims:huskclaims-bukkit:1.5.10")             // HuskClaims
     compileOnly("com.intellectualsites.plotsquared:plotsquared-bukkit:7.3.5")     // PlotSquared
-    compileOnly("com.bgsoftware:SuperiorSkyblockAPI:2026.1")                      // SuperiorSkyBlock2 - API
+    compileOnly("com.bgsoftware:SuperiorSkyblockAPI:2026.3")                      // SuperiorSkyBlock2 - API
     compileOnly("com.github.TownyAdvanced.Towny:towny:0.103.3.0")                 // Towny
     compileOnly("com.github.TechFortress:GriefPrevention:16.18.8")                // GriefPrevention
     compileOnly("dev.kitteh:factions:4.6.0") { isTransitive = false }             // FactionsUUID 4
@@ -50,10 +50,13 @@ dependencies {
     compileOnly(files("libs/Residence-pruned.jar"))                        // Residence
     // compileOnly(files("libs/FabledSkyBlock-3.0.4.jar"))
     compileOnly(files("libs/UltimateClaims-3.10.1.jar"))                   // UltimateClaims
+    compileOnly(files("libs/homestead-6.1.0.0.jar"))                       // Homestead
+    compileOnly(files("libs/OneBlock-1.6.4.jar"))                          // OneBlock (MrMarL)
+    compileOnly(files("libs/vane-core-1.23.0.jar", "libs/vane-regions-1.23.0.jar"))
     compileOnly(files("libs/KingdomsX-pruned.jar"))                        // KingdomsX
     compileOnly(files("libs/CrashClaim-pruned.jar"))                       // CrashClaim
     compileOnly(files("libs/XClaim.jar"))                                  // XClaim
-    compileOnly(files("libs/SuperiorSkyblock2-2026.1.jar"))                // SuperiorSkyBlock2 - Plugin
+    compileOnly(files("libs/SuperiorSkyblock2-2026.3.jar"))                // SuperiorSkyBlock2 - Plugin
     compileOnly(files("libs/uSkyBlock-3.0.0.jar"))                         // uSkyBlock
     compileOnly(files("libs/PreciousStones-1.17.1.2.jar"))                 // PreciousStones
     compileOnly(files("libs/hClaims-pruned.jar"))                          // hClaims

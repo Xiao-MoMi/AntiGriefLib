@@ -1,3 +1,1 @@
-To protect the interests of plugin developers, we've optimized select premium plugins. 
-These have been pruned for efficiency, meaning they would not load in the typical server environment but remain fully functional as APIs. 
-Due to the absence of the required Maven repository, we're employing these streamlined jars for local dependency management.
+To protect plugin developers' interests, we've streamlined some premium plugins. They won't load in a typical server environment but still work fully as APIs. Since the required Maven repository is unavailable, we're using these simplified jars for local dependency management.

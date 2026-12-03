@@ -192,6 +192,11 @@ public final class AntiGriefLib {
 
         @SuppressWarnings("deprecation")
         private void detectSupportedPlugins(Consumer<Supplier<AntiGriefCompatibility>> consumer) {
+            getOptionalPlugin("vane-regions").ifPresent(plugin -> {
+                if (classExists("org{}oddlama{}vane{}regions{}Regions")) {
+                    consumer.accept(() -> new VaneRegionsCompatibility(plugin));
+                }
+            });
             getOptionalPlugin("WorldGuard").ifPresent(plugin -> {
                 if (classExists("com{}sk89q{}worldguard{}WorldGuard")) {
                     consumer.accept(() -> new WorldGuardCompatibility(plugin));
@@ -214,6 +219,11 @@ public final class AntiGriefLib {
                     }
                 }
             });
+            getOptionalPlugin("Oneblock").ifPresent(plugin -> {
+                if (classExists("oneblock{}IslandCoordinateCalculator")) {
+                    consumer.accept(() -> new OneBlockCompatibility(plugin));
+                }
+            });
             getOptionalPlugin("CrashClaim").ifPresent(plugin -> {
                 if (classExists("net{}crashcraft{}crashclaim{}CrashClaim")) {
                     consumer.accept(() -> new CrashClaimCompatibility(plugin));
@@ -222,6 +232,11 @@ public final class AntiGriefLib {
             getOptionalPlugin("GriefDefender").ifPresent(plugin -> {
                 if (classExists("com{}griefdefender{}api{}GriefDefender")) {
                     consumer.accept(() -> new GriefDefenderCompatibility(plugin));
+                }
+            });
+            getOptionalPlugin("Homestead").ifPresent(plugin -> {
+                if (classExists("me{}tayebyassine{}homestead{}listeners{}util{}RegionProtection")) {
+                    consumer.accept(() -> new HomesteadCompatibility(plugin));
                 }
             });
             getOptionalPlugin("HuskClaims").ifPresent(plugin -> {
