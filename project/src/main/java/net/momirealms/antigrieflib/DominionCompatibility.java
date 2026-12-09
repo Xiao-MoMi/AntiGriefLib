@@ -74,7 +74,7 @@ final class DominionCompatibility extends AbstractAntiGriefCompatibility {
     private boolean canOpenContainer(Player player, Location location) {
         DominionDTO dto = this.api.getDominion(location);
         if (dto == null) return true;
-        return this.api.checkPrivilegeFlag(dto, Flags.CONTAINER, player);
+        return this.api.checkPrivilegeFlag(dto, Flags.CHEST, player);
     }
 
     private boolean canOpenDoor(Player player, Location location) {
