@@ -38,19 +38,19 @@ final class GriefPreventionCompatibility extends AbstractAntiGriefCompatibility 
     }
 
     private boolean canInteract(Player player, Location location) {
-        return checkPermission(player, location, ClaimPermission.Inventory);
+        return checkPermission(player, location, ClaimPermission.Container);
     }
 
     private boolean canInteractEntity(Player player, Entity entity) {
-        return checkPermission(player, entity.getLocation(), ClaimPermission.Inventory);
+        return checkPermission(player, entity.getLocation(), ClaimPermission.Container);
     }
 
     private boolean canDamageEntity(Player player, Entity entity) {
-        return checkPermission(player, entity.getLocation(), ClaimPermission.Inventory);
+        return checkPermission(player, entity.getLocation(), ClaimPermission.Container);
     }
 
     private boolean canOpenContainer(Player player, Location location) {
-        return checkPermission(player, location, ClaimPermission.Inventory);
+        return checkPermission(player, location, ClaimPermission.Container);
     }
 
     private boolean checkPermission(Player player, Location location, ClaimPermission permission) {
